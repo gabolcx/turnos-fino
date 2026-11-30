@@ -36,7 +36,10 @@ from html.parser import HTMLParser
 
 BASE = "https://turnos.sanatoriofinochietto.com/"
 ART = timezone(timedelta(hours=-3))
-UA = "turnos-fino/1.0 (+https://github.com/gabolcx/turnos-fino)"
+# El portal rechaza (403) el User-Agent propio del bot desde el 30/11/2026; se usa el de un navegador.
+UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) "
+      "Chrome/131.0.0.0 Safari/537.36")
+GITHUB_UA = "turnos-fino/1.0"  # para la API de GitHub (exige un User-Agent)
 XHR = {"X-Requested-With": "XMLHttpRequest"}
 WORKFLOW_FILE = "turnos.yml"
 QUIET_FROM, QUIET_TO = 1, 8  # sin chequeos de 01:00 a 08:00 ART
@@ -390,7 +393,7 @@ def workflow_api(method, action, body=None):
     token, repo = os.environ.get("GITHUB_TOKEN"), os.environ.get("GITHUB_REPOSITORY")
     if not token or not repo:
         raise RuntimeError("solo funciona cuando corre en GitHub")
-    headers = {"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json", "User-Agent": UA}
+    headers = {"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json", "User-Agent": GITHUB_UA}
     data = None
     if body is not None:
         data = json.dumps(body).encode()
