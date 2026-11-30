@@ -87,8 +87,11 @@ def telegram(method, payload=None, timeout=30):
         return json.load(r)
 
 
+TAG = "[Finochietto]"  # encabezado de cada mensaje, para distinguirlo de otros avisos del mismo bot
+
+
 def send(text, buttons=None):
-    payload = {"chat_id": env("TELEGRAM_CHAT_ID"), "text": text, "disable_web_page_preview": "true"}
+    payload = {"chat_id": env("TELEGRAM_CHAT_ID"), "text": f"{TAG} {text}", "disable_web_page_preview": "true"}
     if buttons:
         payload["reply_markup"] = {"inline_keyboard": buttons}
     return telegram("sendMessage", payload)["result"]["message_id"]
